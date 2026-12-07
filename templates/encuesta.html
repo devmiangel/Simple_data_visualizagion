@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Encuesta</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename= 'styles/encuesta.css')}}">
+</head>
+<body> 
+  <h1>Cuanto tiempo pasamos frente a pantallas...</h1>
+
+  <form method="post">
+    <label for="edad">
+      1. Registra tu edad
+      
+      <input 
+        name="edad"
+        type="number" 
+        min="5" 
+        max="50" 
+        required
+        value="{{ form.get('edad', '') }}"
+      >
+    </label>
+    {% if errores.edad %}
+      <p class="error">{{ errores.edad }}</p>
+    {% endif %}
+
+    <br>
+
+    <label for="dispositivo">
+      2. ¿Qué pantalla usas más?
+      <select 
+        id="dispositivo" 
+        name="dispositivo" 
+        required
+      >
+        <option value="">Elige una</option>
+        
+        {% for d in dispositivos %}
+          <option 
+            value="{{ d }}" 
+
+            {% if form.get('dispositivo') == d %}
+              selected
+            {% endif %}
+          >
+            {{ d }}
+          </option>
+        {% endfor %}
+      </select>
+    </label>
+    {% if errores.dispositivo %}
+      <p class="error">{{ errores.dispositivo }}</p>
+    {% endif %}
+    
+    <br>
+
+    <label for="horas_pantalla">
+      3. registra cuántas horas estuviste frente a pantallas
+
+      <input 
+        type="number" 
+        id="horas_pantalla"
+        name="horas_pantalla"
+        min="0"
+        max="24"
+        step="0.5"
+        required
+        value="{{ form.get('horas_pantalla', '')}}"
+      >
+    </label>
+    {% if errores.horas_pantalla %}
+      <p class="error">{{ errores.horas_pantalla }}</p>
+    {% endif %}
+
+    <br>
+
+    <label for="cansancio_ojos">
+      4. registra que tan cansado te sientes al final del dia.
+
+      {% for level in cansancion %}
+        <input
+          type="radio"
+          name="cansancio_ojos"
+          id="c{{ loop.index }}"
+          value="{{ level }}"
+          required
+          {% if form.get(cansancio_ojos) == level %}
+            checked
+          {% endif %}
+        >
+        <label for="c{{ loop.index }}">
+          {{level}} 
+        </label>
+      {% endfor %}
+    </label>
+    {% if errores.cansancio_ojos %}
+      <p class="error">{{ errores.cansancio_ojos }}</p>
+    {% endif %}
+
+    <br>
+
+    <label>
+      5. ¿Usas el celular en la cama antes de dormir?
+      <input 
+        type="radio" 
+        id="si" 
+        name="celular_noche" 
+        value="si" 
+        required
+          
+        {% if form.get('celular_noche') == 'si' %}
+          checked
+        {% endif %}
+      >
+      <label for="si">Sí</label>
+
+      <input 
+        type="radio" 
+        id="no" 
+        name="celular_noche" 
+        value="no"
+        
+        {% if form.get('celular_noche') == 'no' %}
+          checked
+        {% endif %}
+      >
+      <label for="no">No</label>
+    </label>
+
+    <br>
+
+    <button type="submit">Enviar</button>
+  </form>
+</body>
+</html>
